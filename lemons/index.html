@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1985 Tercel: 24 Hours of Lemons race plan</title>
+<style>
+  :root {
+    --bg: #f7f5ef; --card: #ffffff; --ink: #1c1b18; --ink2: #5b574c; --line: #ddd8c8;
+    --accent: #e8a900; --accent-ink: #1c1b18; --cage: #c2410c; --good: #2f7d32; --warn: #b45309;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151410; --card: #1f1d17; --ink: #f1eee3; --ink2: #b8b2a0; --line: #36322a; --accent: #f2b705; --accent-ink: #151410; --cage: #fb923c; --good: #6fcf73; --warn: #fbbf24; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 4px; letter-spacing: -0.5px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  h3 { font-size: 1.05rem; margin: 0 0 4px; }
+  p { margin: 0 0 10px; }
+  a { color: inherit; }
+  .sub { color: var(--ink2); margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; border-left: 6px solid var(--accent); }
+  .count { text-align: center; }
+  .count b { display: block; font-size: 2.6rem; line-height: 1; }
+  .count span { color: var(--ink2); font-size: 0.85rem; }
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; border: 1px solid var(--line); color: var(--ink2); margin-right: 6px; }
+  .pill.cage { color: var(--cage); border-color: var(--cage); }
+  .pill.here { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .note { background: var(--card); border: 1px dashed var(--warn); border-radius: 10px; padding: 10px 14px; color: var(--ink2); font-size: 0.93rem; }
+  .note b { color: var(--ink); }
+
+  /* timeline */
+  .timeline { display: grid; gap: 14px; margin-top: 12px; }
+  .month { border-left: 6px solid var(--line); }
+  .month.cage { border-left-color: var(--cage); }
+  .month.now { border-left-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+  .month header { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
+  .month .big { font-weight: 600; }
+  .month .why { color: var(--ink2); font-size: 0.93rem; margin-bottom: 8px; }
+  .month ul { list-style: none; margin: 0; padding: 0; }
+  .month li { display: flex; gap: 8px; padding: 3px 0; }
+  .month li input { margin-top: 5px; flex: none; }
+  .month li label { cursor: pointer; }
+  .month li.done label { color: var(--ink2); text-decoration: line-through; }
+  .progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 8px 0 4px; }
+  .progress i { display: block; height: 100%; background: var(--good); width: 0; }
+  .cagebar { background: var(--cage); color: #fff; text-align: center; padding: 6px 10px; border-radius: 8px; font-weight: 600; font-size: 0.92rem; }
+  details.rules { margin-top: 10px; font-size: 0.92rem; }
+  details.rules summary { cursor: pointer; color: var(--ink2); }
+  details.rules ul { margin-top: 6px; }
+  details.rules li { display: list-item; list-style: disc; margin-left: 18px; padding: 1px 0; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink2); font-weight: 600; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr.pick td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  input[type=number] { width: 7em; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; text-align: right; }
+  .tablewrap { overflow-x: auto; }
+  .total td { font-weight: 700; border-top: 2px solid var(--line); }
+  .over { color: var(--warn); font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .two, .hero { grid-template-columns: 1fr; } }
+  .src { font-size: 0.88rem; color: var(--ink2); }
+  .src a { text-decoration: underline; }
+  @media print { body { background: #fff; color: #000; } .card { break-inside: avoid; } details.rules { display: block; } input[type=number] { border: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>1985 Toyota Tercel &rarr; 24 Hours of Lemons</h1>
+  <p class="sub">An 8-month build plan, December 2026 to July 2027, with one big job each month and two months for the roll cage. Tick things off as you go: your progress is saved in this browser.</p>
+
+  <div class="card hero">
+    <div>
+      <h3>Target race: Button Turrible 2027</h3>
+      <p><b>Oct 2&ndash;3, 2027</b> at Buttonwillow Raceway Park, Buttonwillow, CA (about <b>4 hours</b> from San Diego). Tech inspection is Friday, Oct 1. Entry deadline: <b>Sep 11, 2027</b>.</p>
+      <p class="src">Why this one: it's the closest race to San Diego, and it leaves two months of slack after your eight-month build. If you slip, the fallback is Arse-Freeze-Apalooza (Sonoma, Nov 13&ndash;14, 2027).</p>
+    </div>
+    <div class="count"><b id="days">&ndash;</b><span>days to race day</span></div>
+  </div>
+
+  <div class="note" style="margin-top:14px">
+    <b>Race or rally?</b> The Lemons Rally page you sent is a <i>road-trip</i> rally: it lists no roll cage requirement, says Lemons doesn't inspect vehicles, and its events are far from you (Florida, Virginia, Chicago, New England). Since you want to build a cage, this plan is for the <b>circuit races</b>, which do require a full cage and a safety inspection.
+    <br><b>Tercel eligibility:</b> the rules require a mass-produced, 4-wheeled car that was street legal when built, at most 4,200 lb curb weight and at least an 82-inch wheelbase. A stock Tercel should clear both easily; confirm yours from the owner's manual.
+  </div>
+
+  <h2>Races within 12 hours of San Diego</h2>
+  <div class="card tablewrap">
+    <table>
+      <thead><tr><th>Race</th><th>Dates</th><th>Track</th><th>Rough drive</th><th>Entry deadline</th></tr></thead>
+      <tbody>
+        <tr><td>Sears Pointless 2027</td><td>Apr 17&ndash;18</td><td>Sonoma Raceway, Sonoma</td><td>~8&ndash;9 h</td><td>Mar 27</td></tr>
+        <tr><td>The 25:01 2027 (full 25 hrs)</td><td>May 29&ndash;30</td><td>Thunderhill, Willows</td><td>~9&ndash;10 h</td><td>May 8</td></tr>
+        <tr class="pick"><td><b>Button Turrible 2027 &larr; target</b></td><td><b>Oct 2&ndash;3</b></td><td>Buttonwillow Raceway Park</td><td><b>~4 h</b></td><td><b>Sep 11</b></td></tr>
+        <tr><td>Arse-Freeze-Apalooza 2027 (fallback)</td><td>Nov 13&ndash;14</td><td>Sonoma Raceway, Sonoma</td><td>~8&ndash;9 h</td><td>Oct 23</td></tr>
+      </tbody>
+    </table>
+    <p class="src" style="margin-top:8px">Schedule from the Lemons site. Drive times are my rough estimates by road without traffic; check your own route. The earlier races on this list (Apr and May) would need a faster build than 8 months. Every other race on the schedule is more than 12 hours away.</p>
+  </div>
+
+  <h2>The 8-month plan</h2>
+  <div class="card" style="margin-bottom:14px">
+    <h3>Pre-flight (do this week)</h3>
+    <ul id="preflight" style="list-style:none;margin:0;padding:0"></ul>
+  </div>
+  <div class="timeline" id="timeline"></div>
+
+  <h2>Buffer, registration and race weekend</h2>
+  <div class="card tablewrap">
+    <table>
+      <thead><tr><th>When</th><th>What</th></tr></thead>
+      <tbody>
+        <tr><td>Aug 2027</td><td>Buffer: fix whatever the shakedown found, finish the tech sheet, re-torque everything.</td></tr>
+        <tr><td><b>Sat Aug 21</b> (6 weeks before)</td><td>"Confirm all fees paid."</td></tr>
+        <tr><td><b>Sat Sep 11</b> (3 weeks before, and the entry deadline)</td><td>Confirm the online entry is complete: fees, race licenses, car info, team names.</td></tr>
+        <tr><td><b>Sat Sep 18</b> (2 weeks before)</td><td>Last chance to get all driver and team info complete. Under 2 weeks, problems go to Lemons HQ by email.</td></tr>
+        <tr><td><b>Fri Oct 1</b></td><td>Arrive, sign the waiver, get wristbands, set up the paddock. Fill out the tech sheet, then tech and BS inspection, then driver gear check. Pick up transponder and team packet. Rookie meeting by the night before your first race day. Practice full-panic car exits at least five times.</td></tr>
+        <tr><td><b>Sat&ndash;Sun Oct 2&ndash;3</b></td><td>Mandatory drivers meeting, then race.</td></tr>
+      </tbody>
+    </table>
+    <p class="src" style="margin-top:8px">The 6-, 3- and 2-week checkpoints come from the Lemons Registration Checklist. Entry is per car: at least two drivers (three are required only for full 24-hour races).</p>
+  </div>
+
+  <h2>Money</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Fees (from the Lemons site)</h3>
+      <div class="tablewrap"><table>
+        <tr><td>Entry, one car, up to 4 drivers</td><td class="num">$1,975 <span class="src">(price effective 1/1/2027)</span></td></tr>
+        <tr><td>Lemons Competition Membership</td><td class="num">$100 per driver</td></tr>
+        <tr><td>Extra driver (beyond 4)</td><td class="num">$245</td></tr>
+        <tr><td>Extra crew member</td><td class="num">$75</td></tr>
+      </table></div>
+      <p class="src" style="margin-top:8px">Entry fees are non-refundable and non-transferable. Your spot isn't reserved until fees are paid, and some races sell out. The page says the $1,975 price starts 1/1/2027, so check what the entry costs <i>before</i> then. If it's lower, December is the time to pay.</p>
+    </div>
+    <div class="card">
+      <h3>The $500 car rule</h3>
+      <p style="font-size:.93rem">The total spent to buy and prepare the car can't exceed <b>$500</b> (purchase price, prep parts, and paid labor; sponsorship money counts too). Judges dock <b>one lap per $10 over</b>.</p>
+      <p style="font-size:.93rem"><b>Doesn't count:</b> required safety equipment (cage, seat, belts, fire system, etc.), registration, insurance, wheels, tires, wheel bearings, ball joints, brake parts, exhaust downstream of the header, windshield and wipers, driver comfort items, fuel hoses, fittings and filters, and fuel-system parts upstream of the pump.<br>
+      <b>Does count:</b> fuel pumps, carburetors, injectors, computers.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Budget tracker</h3>
+    <p class="src">Type your actual costs. The ranges are <b>my rough estimates, not from Lemons</b>; get quotes before you trust them. Totals are saved in this browser.</p>
+    <div class="tablewrap"><table id="budget">
+      <thead><tr><th>Item</th><th class="num">Typical range (rough)</th><th class="num">Your cost ($)</th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr class="total"><td>Total</td><td></td><td class="num" id="btotal">$0</td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>$500 log: what counts toward the limit</h3>
+    <p class="src">Add every purchase for the car itself (including what you paid for the Tercel). Tick "exempt" for items on the exempt list above. Keep receipts and photos for BS inspection.</p>
+    <div class="tablewrap"><table id="log">
+      <thead><tr><th>Item</th><th class="num">Cost ($)</th><th>Exempt?</th><th></th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr class="total"><td>Counted toward $500</td><td class="num" id="ltotal">$0</td><td colspan="2" id="lstatus"></td></tr></tfoot>
+    </table></div>
+    <p><button id="addrow" type="button">+ add a line</button></p>
+  </div>
+
+  <h2>The cage, in plain numbers</h2>
+  <div class="card">
+    <p class="src" style="margin-bottom:8px">From the Lemons rulebook. A stock Tercel should come in <b>under 3,000 lb as raced</b>.</p>
+    <div class="two">
+      <ul>
+        <li>Professional-quality <b>full cage</b>. <b>No bolt-in cages.</b></li>
+        <li>Tubing under 3,000 lb: <b>1.50" &times; .120"</b> or <b>1.75" &times; .095"</b> minimum. DOM mild steel strongly recommended over ERW.</li>
+        <li>Full front and rear hoops, braced together along the roofline.</li>
+        <li><b>360-degree welds</b> at every joint. One continuous tube for each major load-bearing member.</li>
+        <li>At least <b>two backstays</b>, near 45&deg;, with <b>no bends</b>, plus at least one main-hoop diagonal.</li>
+        <li>Main hoop: no forward angle, rearward angle 0 to 10&deg;.</li>
+      </ul>
+      <ul>
+        <li><b>Dual door bars</b> each side (an X is OK). Top and bottom bars at least <b>7.5" apart</b> vertically; lowest bar at least 1" above the sill.</li>
+        <li><b>Spreader plates:</b> mild steel, at least <b>24 sq in</b>, at least <b>.125" thick</b>, welded to solid structure.</li>
+        <li>Every driver's helmeted head at least <b>2"</b> inside the cage.</li>
+        <li>High-density padding anywhere a driver can touch tubing.</li>
+        <li>No cage element past the rear edge of the rear tire or the front axle centerline.</li>
+        <li>Stretched, crimped or pinched bends are an instant fail: use a pro bender.</li>
+      </ul>
+    </div>
+    <p class="src" style="margin-top:8px"><b>A 40-year-old car's biggest risk:</b> a cage mounted to rusty or thin metal fails tech. Check the floors, rockers and shock towers <i>before</i> you build, and weld in repairs first. Don't shorten or remove the factory crush structures.</p>
+  </div>
+
+  <h2>The tech inspection, as a to-do list</h2>
+  <div class="card">
+    <p class="src" style="margin-bottom:6px">Reasons the rulebook says cars fail (plus items from the Safety Checklist):</p>
+    <ul>
+      <li>Poorly built, badly mounted, or bolt-in cage; cage on rusty or thin attachment points; compromised crush structures.</li>
+      <li>Unapproved or expired helmet, harness or fire suit; holes or tears in gear. <b>Helmets must be Snell SA2020 or newer</b> (SA2015 stops being accepted after 12/31/2026).</li>
+      <li>Fuel leaks, or an exposed or non-compliant fuel cell. A stock tank in its stock location with stock parts is fine.</li>
+      <li>Hard-to-read or wrong race numbers; non-compliant lighting; expired or missing safety gear.</li>
+      <li>Holes in the firewall (use sheet metal or real grommets, never duct tape); loose wiring and hoses (zip-tie them).</li>
+      <li>Tow straps: flexible, front and rear, marked "TOW" with an arrow, reachable without kneeling. No rigid hooks showing.</li>
+      <li>Tires: DOT street tires, treadwear 190 or higher. Brake lights working. Fenders covering every tire.</li>
+    </ul>
+  </div>
+
+  <h2>Sources</h2>
+  <p class="src">Everything above comes from the official Lemons pages (checked Nov 21, 2026). Rules can change, so re-read them before you buy parts.<br>
+    <a href="https://24hoursoflemons.com/prices-rules/">Prices &amp; Rules</a> &middot;
+    <a href="https://24hoursoflemons.com/schedule/">Schedule</a> &middot;
+    <a href="https://24hoursoflemons.com/safety-checklist">Safety checklist</a> &middot;
+    <a href="https://24hoursoflemons.com/registration-checklist">Registration checklist</a> &middot;
+    <a href="https://24hoursoflemons.com/raceday-checklist">Race-day checklist</a> &middot;
+    <a href="https://24hoursoflemons.com/how-to-not-fail-lemons-tech-inspection">How Not to Fail Lemons Tech (PDF, last updated Aug 2022: figures show the cage layouts)</a> &middot;
+    <a href="https://24hoursoflemons.com/lemons-rally/">Lemons Rally (not this plan)</a></p>
+</div>
+
+<script>
+// ---------- plan data ----------
+const RACE = new Date(2027, 9, 2);                      // Oct 2, 2027
+const PREFLIGHT = [
+  "Create your Lemons account and a team (registration.24hoursoflemons.com). Pick Button Turrible 2027 and invite at least one more driver.",
+  "Look up the entry price now versus the $1,975 that takes effect 1/1/2027. If it's cheaper before January, pay before Dec 31 (non-refundable).",
+  "Do NOT buy a used SA2015 helmet: only Snell SA2020 or newer (or FIA 8860-2000) is accepted after 12/31/2026.",
+  "Write down what you paid for the Tercel. It counts toward the $500 limit, and you'll need the receipt or bill of sale.",
+];
+const MONTHS = [
+  { start: [2026, 12], name: "December 2026", big: "Gut the car and find out what you really have",
+    why: "You can't build a cage into a car you haven't inspected. Strip it, find the rust now, and line up whoever will do the welding.",
+    tasks: [
+      "Photograph the car as-is and start one folder for receipts, photos and a running parts list (for BS inspection)",
+      "Strip carpet, seats, upholstery, headliner and insulation; remove any airbags",
+      "Fix exposed wiring and sharp edges; no fluid lines in the cockpit",
+      "Inspect floors, rockers, shock towers, pillars and rear seat base for rust; list every repair needed before a cage can mount there",
+      "Decide: weld the cage yourself or hire a shop. Get 2 or 3 quotes and book the January/February slot now",
+      "Confirm weight under 4,200 lb and wheelbase at least 82 in; make sure factory crush structures are intact",
+    ],
+    rules: ["A cage on rusty or thin metal fails tech.", "Shortening or removing crush structures is likely to fail tech.", "The $500 limit includes the purchase price and paid labor."] },
+  { start: [2027, 1], cage: 1, name: "January 2027", big: "Roll cage, part 1: design and main structure",
+    why: "Get the structure that matters most in a rollover in place: the hoops, backstays and mounting plates.",
+    tasks: [
+      "Pick a layout from the tech guide: main-hoop, halo, or left/right type, then draw it on your car",
+      "Order DOM mild-steel tube (1.50x.120 or 1.75x.095) and cut 24+ sq in, .125-in spreader plates from mild steel",
+      "Repair any rust at the mounting points first, then fit the main hoop (0 to 10 degrees rearward, no forward lean)",
+      "Fit the front hoop and tie the hoops together along the roofline",
+      "Fit two straight backstays near 45 degrees, landing on reinforced spots like the rear shock towers or seat base, with spreader plates",
+      "Add at least one main-hoop diagonal",
+      "Helmet test: every driver needs 2 inches of clearance from the tubes",
+    ],
+    rules: ["No bolt-in cages.", "Backstays: no bends, top within 6 in of the main hoop's highest point.", "No cage member past the rear edge of the rear tire or the front axle centerline."] },
+  { start: [2027, 2], cage: 2, name: "February 2027", big: "Roll cage, part 2: door bars, bracing and finish",
+    why: "Finish and weld out the cage, then get a second pair of experienced eyes on it before anything else is built around it.",
+    tasks: [
+      "Install dual door bars on both sides (X is acceptable): 7.5 in apart vertically, lowest bar at least 1 in above the sill",
+      "Add roofline bracing, gussets and any recommended add-ons",
+      "Check every weld: smooth, fully penetrated, 360 degrees around each joint; no stretched, crimped or pinched bends",
+      "Pad every spot a driver could hit with high-density padding",
+      "Have an experienced fabricator or a veteran Lemons team inspect it, and fix what they find",
+      "Pay the entry fee if you haven't (spots aren't reserved until paid, and some races sell out)",
+    ],
+    rules: ["Single continuous tube for each major member.", "Hoops braced together along the roofline.", "Door-bar tube should be the same size and grade as the main bars or better."] },
+  { start: [2027, 3], name: "March 2027", big: "Driver safety systems: seat, belts, fire system, kill switch",
+    why: "With the cage in, mount everything that holds a driver in and protects them in a fire.",
+    tasks: [
+      "Mount a purpose-built one-piece race seat (not ABS plastic) with zero free play; seatback must reach above the middle of the helmet",
+      "Install 5- or 6-point SFI/FIA harnesses with an anti-submarine belt: separate shoulder belts, 2 or 3-inch lap belts, Grade 8 hardware, load washers on sheet metal",
+      "Mount a fire-suppression system (SFI 17.1 or FIA 8865, at least 3 L or 2.25 kg) with a reachable pull and a red-and-white 'E' marker",
+      "Install a red master kill switch: reachable when belted, reachable from outside, marked with a 3-inch lightning bolt, cutting all electricity",
+      "Secure the battery with a real bracket and cover the hot terminal; sealed box or AGM if it's in the cabin",
+      "Check the steering column has a collapsing or anti-spear design",
+      "Practice a full-panic exit (belts, cooling tubes, radio wires) at least 5 times",
+    ],
+    rules: ["Harnesses with a manufacture date but no expiry are good for two years.", "Fire system must be serviced every two years, with a current label.", "Pull the safety pins and power the control boxes before going on track."] },
+  { start: [2027, 4], name: "April 2027", big: "Make it reliable: engine, cooling, fuel, exhaust",
+    why: "Endurance races are won by cars that don't break. A 40-year-old engine needs a full going-over.",
+    tasks: [
+      "Full service: oil, filters, belts, hoses, ignition, valve adjustment, compression check",
+      "Cooling: flush and refill with water only (no additives); install a catch tank",
+      "Find and fix every fluid leak; replace fuel lines, hoses and filters",
+      "Route fuel lines away from the exhaust; stock tank and parts are fine (max 24 gal)",
+      "Seal every firewall hole with sheet metal or real grommets",
+      "Exhaust: pro-quality system, at least two flexible hangers behind the collector, not dumping ahead of the driver, outlet 16+ in from the fuel filler, muffler required, at most 92 dB at 50 ft",
+      "Zip-tie loose wiring and hoses; build a spare-parts kit",
+    ],
+    rules: ["Carburetors and fuel pumps count toward the $500.", "Hoses, fittings, filters and the fuel system upstream of the pump are exempt.", "Any suspected fuel leak means an immediate black flag."] },
+  { start: [2027, 5], name: "May 2027", big: "Brakes, suspension, wheels and tires",
+    why: "Brake and suspension parts are exempt from the $500 limit, so this is where to spend freely on keeping the car under you.",
+    tasks: [
+      "Rebuild or replace brakes: pads, rotors or drums, hoses, fluid, bleed",
+      "Replace wheel bearings, ball joints, tie rods and bushings; new shocks or struts",
+      "Mount DOT street tires with treadwear 190 or higher (printed on the sidewall)",
+      "Check wheels for cracks and bad beads; torque and mark lug nuts",
+      "Make sure fenders cover every tire and doors and hood are secure at all corners",
+      "Add flexible tow straps front and rear, marked 'TOW' with an arrow, with a 2.5-inch minimum opening",
+      "Get an alignment",
+    ],
+    rules: ["No rigid tow hooks or eyes visible outside the body.", "No tire or wheel may extend past the bodywork.", "Brake components are exempt from the $500 limit."] },
+  { start: [2027, 6], name: "June 2027", big: "Lights, numbers, glass, theme, and the BS paperwork",
+    why: "The finishing pass that tech and BS inspection look at: it all has to be visible, legible and documented.",
+    tasks: [
+      "Windshield: no end-to-end cracks or soft spots; front side windows removed or open behind full door panels",
+      "Two headlights, one taillight, a working brake light; reflective tape (at least 12 x 2 in) at each corner; at least one interior mirror, plus an outside driver-side mirror",
+      "Race numbers at least 12 in tall, both sides plus hood or roof, white on black; self-illuminated for night racing",
+      "Pick the theme and paint it (it's a big part of the fun and of the judging)",
+      "Print the tech sheet and go down every line with a friend",
+      "Total your receipts: what counts toward the $500, and what's exempt. Fix any gaps before BS inspection",
+    ],
+    rules: ["Externally spotlit numbers aren't allowed at night.", "No sirens or flashing lights.", "BS inspection docks one lap per $10 over the limit."] },
+  { start: [2027, 7], name: "July 2027", big: "Shakedown and a full pre-tech audit",
+    why: "Find the problems in your driveway, not in the pits at Buttonwillow.",
+    tasks: [
+      "Drive it hard for several hours straight (or run a track day) and write down everything that breaks, leaks or overheats",
+      "Fix the failure list; re-torque everything and check welds and mounts",
+      "Practice a refueling drill: purpose-built gravity jug of 5 gal or less, no funnel, kill switch off, two crew in gear, 2.5 lb extinguisher ready, drip pan",
+      "Try on all driver gear: SA2020+ helmet, head-and-neck restraint (SFI 38.1 or FIA 8858), SFI 3.2A or better suit, fire-rated gloves, shoes and socks, no synthetic undergarments",
+      "Plan the haul: tow dolly or trailer, or drive it there. Buttonwillow is about 4 hours",
+      "Run the Safety Checklist top to bottom; get a Lemons veteran to look it over if you can",
+    ],
+    rules: ["Race day: drivers recite the paddock speed limit and practice 5 full-panic exits.", "No intoxicants until the track goes cold."] },
+];
+const BUDGET = [
+  ["Race entry (1 car, up to 4 drivers)", "$1,975 (site)"],
+  ["Lemons memberships ($100 per driver)", "$200 for 2 drivers"],
+  ["Roll cage (tube, plates, fabrication)", "$800 DIY to $4,000 shop"],
+  ["Race seat", "$250 to $900"],
+  ["Harnesses", "$150 to $450"],
+  ["Fire suppression system", "$300 to $900"],
+  ["Kill switch and wiring", "$60 to $200"],
+  ["Helmet(s), SA2020+", "$300 to $900 each"],
+  ["Fire suit(s), gloves, shoes", "$300 to $900 each"],
+  ["Head-and-neck restraint(s)", "$350 to $1,000 each"],
+  ["Tires, brakes, suspension parts", "$600 to $1,500"],
+  ["Lights, numbers, tow straps, glass", "$150 to $500"],
+  ["Spare parts and tools", "$200 to $600"],
+  ["Trailer or tow, fuel, food, lodging", "$400 to $1,200"],
+];
+
+// ---------- helpers ----------
+const $ = (id) => document.getElementById(id);
+const store = { get(k, d) { try { const v = localStorage.getItem("lemons:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+                set(k, v) { try { localStorage.setItem("lemons:" + k, JSON.stringify(v)); } catch {} } };
+const money = (n) => "$" + Math.round(n).toLocaleString();
+function el(tag, props, kids) { const e = document.createElement(tag); Object.assign(e, props || {}); (kids || []).forEach((k) => e.append(k)); return e; }
+
+function checkItem(key, text) {
+  const id = "c-" + key.replace(/[^a-z0-9]/gi, "_");
+  const li = el("li");
+  const box = el("input", { type: "checkbox", id });
+  const lab = el("label", { htmlFor: id, textContent: text });
+  box.checked = !!store.get(key, false);
+  li.classList.toggle("done", box.checked);
+  box.addEventListener("change", () => { store.set(key, box.checked); li.classList.toggle("done", box.checked); updateProgress(); });
+  li.append(box, lab);
+  return li;
+}
+
+function updateProgress() {
+  document.querySelectorAll(".month[data-m]").forEach((card) => {
+    const boxes = card.querySelectorAll("input[type=checkbox]");
+    const done = [...boxes].filter((b) => b.checked).length;
+    card.querySelector(".progress i").style.width = (boxes.length ? Math.round(100 * done / boxes.length) : 0) + "%";
+    card.querySelector(".count").textContent = done + " of " + boxes.length;
+  });
+}
+
+// ---------- render ----------
+function render() {
+  const pf = $("preflight");
+  PREFLIGHT.forEach((t, i) => pf.append(checkItem("pre-" + i, t)));
+
+  const now = new Date(), tl = $("timeline");
+  MONTHS.forEach((m, mi) => {
+    const first = new Date(m.start[0], m.start[1] - 1, 1), next = new Date(m.start[0], m.start[1], 1);
+    const isNow = now >= first && now < next;
+    if (m.cage === 1) tl.append(el("div", { className: "cagebar", textContent: "ROLL CAGE: 2 MONTHS (January and February)" }));
+    const card = el("section", { className: "card month" + (m.cage ? " cage" : "") + (isNow ? " now" : "") });
+    card.dataset.m = mi;
+    const head = el("header", {}, [
+      el("div", {}, [el("span", { className: "pill" + (m.cage ? " cage" : ""), textContent: "Month " + (mi + 1) + " of 8" }), el("b", { textContent: m.name })]),
+      el("div", {}, [isNow ? el("span", { className: "pill here", textContent: "you are here" }) : "", el("span", { className: "src count" })]),
+    ]);
+    const ul = el("ul");
+    m.tasks.forEach((t, ti) => ul.append(checkItem("m" + mi + "-" + ti, t)));
+    const rules = el("details", { className: "rules" }, [el("summary", { textContent: "Rules to keep in mind" }), el("ul", {}, m.rules.map((r) => el("li", { textContent: r })))]);
+    card.append(head, el("div", { className: "big", textContent: "Big task: " + m.big }), el("div", { className: "why", textContent: m.why }),
+      el("div", { className: "progress" }, [el("i")]), ul, rules);
+    tl.append(card);
+  });
+  updateProgress();
+
+  // budget tracker
+  const bt = document.querySelector("#budget tbody");
+  BUDGET.forEach(([name, range], i) => {
+    const inp = el("input", { type: "number", min: 0, step: 10 });
+    const v = store.get("b" + i, ""); if (v !== "") inp.value = v;
+    inp.addEventListener("input", () => { store.set("b" + i, inp.value); sumBudget(); });
+    bt.append(el("tr", {}, [el("td", { textContent: name }), el("td", { className: "num", textContent: range }), el("td", { className: "num" }, [inp])]));
+  });
+  sumBudget();
+
+  // $500 log
+  const rows = store.get("log", [{ name: "The Tercel (what I paid)", cost: "", exempt: false }]);
+  const lb = document.querySelector("#log tbody");
+  function drawLog() {
+    lb.replaceChildren();
+    rows.forEach((r, i) => {
+      const name = el("input", { type: "text", value: r.name, placeholder: "item", style: "width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit" });
+      const cost = el("input", { type: "number", min: 0, step: 5, value: r.cost });
+      const ex = el("input", { type: "checkbox", checked: !!r.exempt });
+      const del = el("button", { type: "button", textContent: "x", title: "remove" });
+      name.addEventListener("input", () => { r.name = name.value; store.set("log", rows); });
+      cost.addEventListener("input", () => { r.cost = cost.value; store.set("log", rows); sumLog(); });
+      ex.addEventListener("change", () => { r.exempt = ex.checked; store.set("log", rows); sumLog(); });
+      del.addEventListener("click", () => { rows.splice(i, 1); store.set("log", rows); drawLog(); });
+      lb.append(el("tr", {}, [el("td", {}, [name]), el("td", { className: "num" }, [cost]), el("td", {}, [ex]), el("td", {}, [del])]));
+    });
+    sumLog();
+  }
+  function sumLog() {
+    const counted = rows.filter((r) => !r.exempt).reduce((a, r) => a + (parseFloat(r.cost) || 0), 0);
+    $("ltotal").textContent = money(counted);
+    const over = counted - 500, s = $("lstatus");
+    s.className = over > 0 ? "over" : "";
+    s.textContent = over > 0 ? money(over) + " over: about " + Math.ceil(over / 10) + " laps docked" : money(500 - counted) + " left under the limit";
+  }
+  $("addrow").addEventListener("click", () => { rows.push({ name: "", cost: "", exempt: false }); store.set("log", rows); drawLog(); });
+  drawLog();
+
+  // countdown
+  const d = Math.ceil((RACE - now) / 86400000);
+  $("days").textContent = d > 0 ? d : (d === 0 ? "today!" : "done");
+}
+function sumBudget() {
+  let t = 0; document.querySelectorAll("#budget input").forEach((i) => { t += parseFloat(i.value) || 0; });
+  $("btotal").textContent = money(t);
+}
+render();
+</script>
+</body>
+</html>
