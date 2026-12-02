@@ -333,6 +333,13 @@
   .hw li { border: 1px dashed var(--dim); padding: 0.05rem 0.6rem; color: var(--dim); font-size: 0.95rem; }
   .hw-how { margin-top: 0.8rem; letter-spacing: 0.08em; }
 
+  /* open mic: a "mic check" sign with a blinking live dot */
+  .banner.mic { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border: 2px solid var(--green); padding: 1rem 1.2rem; }
+  .mic h3 { font-size: clamp(1.4rem, 5.5vw, 1.9rem); }
+  .mic .sub { display: block; color: var(--dim); margin-top: 0.3rem; }
+  .mic .live { border: 1px solid var(--green); padding: 0.1rem 0.7rem; letter-spacing: 0.2em; white-space: nowrap; }
+  .mic .live .dot { display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--green); margin-right: 0.5em; animation: blink 1s steps(1) infinite; }
+
   /* community collaboration: two boxes (their community x ours) joined by a "x" */
   .banner.collab { display: flex; align-items: center; justify-content: center; gap: 0.9rem; flex-wrap: wrap; padding: 1rem 1.2rem; border: 1px dashed var(--green); }
   .collab .box { border: 2px solid var(--green); padding: 0.5rem 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
@@ -353,7 +360,7 @@
   @keyframes bulb { 0% { opacity: 1; } 50% { opacity: 0.15; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .vinyl .disc, .bulbs::before, .bulbs::after, .term .cursor { animation: none; }
+    .vinyl .disc, .bulbs::before, .bulbs::after, .term .cursor, .mic .live .dot { animation: none; }
   }
 
   /* ---------- mailing list ---------- */
@@ -500,16 +507,12 @@
       </li>
       <li data-event="2026-12-20-open-mic" data-date="2026-12-20" data-time="4–8 PM">
         <span class="date">DEC 20 SUN</span>
-        <span><span class="title">Open Mic</span></span>
+        <span class="what"><span class="title">Open Mic</span><a class="kind-tag" href="#kind-open-mic" title="what's an open mic?">&#9679; Open Mic</a></span>
       </li>
       <!-- data-where="email": the location is only sent in the ticket confirmation email (set in the Apps Script) -->
       <li data-event="2026-12-29-desert-burn-set" data-date="2026-12-29" data-where="email">
         <span class="date">DEC 29 TUE</span>
         <span class="what"><span class="title">Desert Burn Set</span><span class="host">tentative &middot; location sent with your ticket</span></span>
-      </li>
-      <li data-event="2026-12-31-open-vinyl-night" data-date="2026-12-31">
-        <span class="date">DEC 31 THU</span>
-        <span class="what"><span class="title">Open Deck + Vinyl</span><span class="host">new year's eve &middot; late night set</span></span>
       </li>
     </ul>
     <p class="venue-note"><a href="#what-to-expect">not sure what a night is like? see what to expect &darr;</a></p>
@@ -562,6 +565,17 @@
           </div>
         </div>
         <p class="blurb">No setlist. Bring an instrument and sit in with whoever's playing, or just hang out and listen. Some nights have a jazz or funk focus.</p>
+      </article>
+
+      <article class="kind" id="kind-open-mic">
+        <div class="banner mic">
+          <div>
+            <h3>Open Mic</h3>
+            <span class="sub">mic check &middot; 1, 2</span>
+          </div>
+          <span class="live"><span class="dot" aria-hidden="true"></span>LIVE</span>
+        </div>
+        <p class="blurb">Take the stage and share something: a song, a poem, a joke, whatever you've got. Perform or just come and listen.</p>
       </article>
 
       <article class="kind" id="kind-collab">
