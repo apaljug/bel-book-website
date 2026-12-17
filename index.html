@@ -445,20 +445,20 @@
     <a class="ig" href="https://www.instagram.com/hyperfriedd/" target="_blank" rel="noopener">Instagram</a>
     <p class="tagline" id="tagline">foul experiments.<span class="callout">where you at, san diego?</span></p>
 
-    <!-- FEATURED POSTER: the next big show. Hides itself after its date (see data-date). -->
-    <div class="featured" id="poster-feature" data-date="2026-12-12">
+    <!-- FEATURED POSTER: the next big show. Hides itself after its date (see data-date). Swap the poster, text and link target for each new event. -->
+    <div class="featured" id="poster-feature" data-date="2026-12-20">
       <h2>&#9733; Featured Event</h2>
       <div class="featured-body">
-        <a class="poster-img" href="#event-dec-12"><img src="media/2026-12-12/poster.jpg" alt="Poster: The Mustard Heads and Calcutta Kid, Dec 12, doors 7, show 8 to 10 PM"></a>
+        <a class="poster-img" href="#event-open-mic"><img src="media/2026-12-20/poster.jpg" alt="Poster: Hyperfry Open Mic, 4 PM Sunday"></a>
         <div class="featured-side">
-          <div class="f-date">DEC 12<small>SATURDAY</small></div>
-          <div class="f-title">The Mustard Heads<br>+ Calcutta Kid</div>
-          <div class="f-times">doors <b>7 PM</b><br>show <b>8&ndash;10 PM</b></div>
-          <a class="poster-cta" href="#event-dec-12" id="poster-cta">get tickets below &darr;</a>
+          <div class="f-date">DEC 20<small>SUNDAY</small></div>
+          <div class="f-title">Open Mic</div>
+          <div class="f-times">sound class <b>3 PM</b><br>open mic <b>4&ndash;7 PM</b></div>
+          <a class="poster-cta" href="#event-open-mic" id="poster-cta">get tickets below &darr;</a>
         </div>
       </div>
       <div class="featured-info">
-        <p>&#9733; artist showcase: two local acts take over our black box stage. come and support!</p>
+        <p>&#9679; take the stage and share something: a song, a poem, a joke, whatever you've got. perform or just come and listen.</p>
         <p>reserve yours below</p>
       </div>
     </div>
@@ -505,7 +505,7 @@
         <span class="date">DEC 12 SAT</span>
         <span class="what"><span class="title">Calcutta Kid + Mustard Heads</span><a class="kind-tag" href="#kind-showcase" title="what's an artist showcase?">&#9733; Artist Showcase</a></span>
       </li>
-      <li data-event="2026-12-20-open-mic" data-date="2026-12-20" data-time="4–8 PM">
+      <li id="event-open-mic" data-event="2026-12-20-open-mic" data-date="2026-12-20" data-time="Sound class 3 PM · Open Mic 4–7 PM">
         <span class="date">DEC 20 SUN</span>
         <span class="what"><span class="title">Open Mic</span><a class="kind-tag" href="#kind-open-mic" title="what's an open mic?">&#9679; Open Mic</a></span>
       </li>
@@ -833,8 +833,9 @@
   // featured poster: gone after its date; its button jumps to that event's row and opens the ticket form
   const poster = document.getElementById("poster-feature");
   if (poster && poster.dataset.date < today) poster.remove();
-  document.getElementById("poster-cta")?.addEventListener("click", () => {
-    const row = document.getElementById("event-dec-12"), form = row && row.querySelector(".ticket-form");
+  const posterCta = document.getElementById("poster-cta");
+  posterCta?.addEventListener("click", () => {
+    const row = document.getElementById(posterCta.getAttribute("href").slice(1)), form = row && row.querySelector(".ticket-form");
     if (form && !form.classList.contains("open")) row.querySelector(".get-tickets")?.click();
   });
 
